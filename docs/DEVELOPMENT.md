@@ -132,7 +132,7 @@ pytest(커버리지 측정, skip·xfail·xpass 가 있으면 실패) → OpenAPI
 실제로 넣어 보고, 해당 테스트가 실패하는지 확인한 뒤 원본으로 되돌린다. 규칙 테스트를 추가·이름 변경하면 이 스크립트의
 `CASES` 도 함께 고친다. 같은 저장소에서 동시에 두 번 돌지 않도록 temp 의 락 파일로 순서를 맞춘다.
 
-CI(`.github/workflows/ci.yml`)는 push·PR·주 1회 일정으로 같은 검사를 단계별로 돈다:
+CI(`.github/workflows/ci.yml`)는 push·PR·수동 실행(`workflow_dispatch`)으로 같은 검사를 단계별로 돈다:
 `uv sync --locked` → ruff(lint·format) → mypy → bandit gate → pip-audit → pytest(커버리지) → skip·xfail 0건 확인 →
 OpenAPI fail-on-revert → alembic 단일 head → 빈 SQLite 에 `alembic upgrade head` + `alembic check`.
 별도 `mysql` 잡이 `tests/mysql` 을 MySQL 8.4 서비스 컨테이너에서 돌리고 skip·xfail 0건을 확인한다(로컬 게이트에는 없다).
